@@ -1,0 +1,16 @@
+# Angular
+**/node_modules/
+**/dist/
+**/.angular/
+
+# .NET
+**/bin/
+**/obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Sensitive configuration
+appsettings.Development.json

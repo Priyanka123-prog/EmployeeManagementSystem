@@ -1,0 +1,118 @@
+
+<div class="container mt-5">
+
+  <div class="card shadow">
+
+    <div class="card-header bg-primary text-white">
+      <h4 class="mb-0">Employee Details</h4>
+    </div>
+
+    <div class="card-body">
+
+      <form #form="ngForm">
+
+        <div class="row">
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Employee Name</label>
+            <input
+              type="text"
+              class="form-control"
+              name="empName"
+              [(ngModel)]="empObj.empName"
+              placeholder="Enter employee name">
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Employee Email</label>
+            <input
+                type="email"
+                class="form-control"
+                name="empEmail"
+                [(ngModel)]="empObj.empEmail"
+                placeholder="Enter employee email">
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Passport Number</label>
+            <input
+              type="text"
+              class="form-control"
+              name="PassportNo"
+              [(ngModel)]="empObj.passportNo"
+              placeholder="Enter passport number">
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Expiry Date</label>
+            <input
+              type="date"
+              name="ExpDate"
+              [(ngModel)]="empObj.expDate"
+              class="form-control"
+              [min]="today">
+          </div>
+
+        </div>
+        
+        <button
+          type="button" class="btn btn-success"(click)="isActive ? onSave() : updateEmployee(empObj.empId)">
+
+          {{ isActive ? 'Save Employee' : 'Update Employee' }}
+
+</button>
+        <button type="reset" class="btn btn-secondary ms-2" (click)="clear()">
+          Cancel
+        </button>
+
+      </form>
+
+    </div>
+  </div>
+
+</div>
+
+<div class="container mt-4">
+
+  <div class="card shadow">
+
+    <div class="card-header bg-dark text-white">
+      <h4 class="mb-0">Employee List</h4>
+    </div>
+
+    <div class="card-body table-responsive">
+
+      <table class="table table-bordered table-striped table-hover">
+
+        <thead class="table-primary">
+          <tr>
+            <th>Emp ID</th>
+            <th>Employee Name</th>
+            <th>Email</th>
+            <th>Passport No</th>
+            <th>Expiry Date</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let item of empList()">
+            <td>{{item.empId}}</td>
+            <td>{{item.empName}}</td>
+            <td>{{item.empEmail}}</td>
+            <td>{{item.passportNo}}</td>
+            <td>{{item.expDate | date:'dd-MM-yyyy'}}</td>
+            <td>
+              <button class="btn btn-warning btn-sm" (click)="findEmployee(item.empId)">Edit</button>
+              <button class="btn btn-danger btn-sm ms-2" (click)="deleteEmployee(item.empId)">Delete</button>
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+  </div>
+
+</div>
